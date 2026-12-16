@@ -1,0 +1,10 @@
+.DS_Store
+
+# build artifacts
+/ecs-attestation/bin/
+/ecs-attestation/dist/
+/ecs-attestation/*/dist/
+
+# local workspace config
+/go.work
+/go.work.sum
