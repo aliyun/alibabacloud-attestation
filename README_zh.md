@@ -6,7 +6,7 @@
 
 | 解决方案 | 说明 | 文档 |
 | --- | --- | --- |
-| ECS 远程证明 | 阿里云 ECS vTPM 远程证明解决方案 | [简体中文](ecs-attestation/README_zh.md) |
+| ECS 远程证明 | 阿里云 ECS vTPM 远程证明解决方案 | [中文](ecs-attestation/README_zh.md) |
 
 
 

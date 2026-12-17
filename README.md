@@ -1,6 +1,6 @@
 # Alibaba Cloud Attestation SDK and Command-Line Tools
 
-[Simplified Chinese](README_zh.md)
+[中文](README_zh.md)
 
 This repository contains SDKs and supporting command-line tools related to Alibaba Cloud attestation, providing support for various attestation scenarios. For security capability descriptions of each scenario, see [Overview of Alibaba Cloud Security Capabilities](https://help.aliyun.com/zh/ecs/user-guide/overview-of-security-capability).
 

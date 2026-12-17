@@ -1,0 +1,30 @@
+# nfpm configuration for building RPM packages of kmstool-instance-cli.
+# Used by the Makefile in the parent directory: it reads `version` from here to
+# stamp the binary with -ldflags and to name the package, so each tool keeps
+# its own version. The binary must be built at ../dist/kmstool-instance-cli
+# first. Pass an explicit target file name to keep naming consistent:
+#
+#   GOARCH=amd64 nfpm package -p rpm -t ../dist/kmstool-instance-cli_x.y.z_linux_amd64.rpm
+name: kmstool-instance-cli
+arch: ${GOARCH}
+platform: linux
+version: 0.1.0
+release: 1
+maintainer: Alibaba Group
+vendor: Alibaba Group
+homepage: https://github.com/aliyun/alibabacloud-attestation
+license: Apache-2.0
+description: |
+  Command-line tool for accessing Alibaba Cloud KMS from ECS instances
+  with vTPM-based ECS Attestation.
+contents:
+  - src: ../dist/kmstool-instance-cli
+    dst: /usr/bin/kmstool-instance-cli
+    file_info:
+      mode: 0755
+  - src: ./README.md
+    dst: /usr/share/doc/kmstool-instance-cli/README.md
+  - src: ./README_zh.md
+    dst: /usr/share/doc/kmstool-instance-cli/README_zh.md
+  - src: ../../LICENSE
+    dst: /usr/share/doc/kmstool-instance-cli/LICENSE

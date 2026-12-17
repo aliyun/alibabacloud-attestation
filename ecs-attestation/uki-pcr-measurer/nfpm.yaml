@@ -1,0 +1,34 @@
+# nfpm configuration for building RPM packages of uki-pcr-measurer.
+# Used by the Makefile in the parent directory: it reads `version` from here to
+# stamp the binary with -ldflags and to name the package, so each tool keeps
+# its own version. The binary must be built at ../dist/uki-pcr-measurer first.
+# Pass an explicit target file name to keep naming consistent:
+#
+#   GOARCH=amd64 nfpm package -p rpm -t ../dist/uki-pcr-measurer_x.y.z_linux_amd64.rpm
+name: uki-pcr-measurer
+arch: ${GOARCH}
+platform: linux
+version: 0.1.0
+release: 1
+maintainer: Alibaba Group
+vendor: Alibaba Group
+homepage: https://github.com/aliyun/alibabacloud-attestation
+license: Apache-2.0
+description: |
+  Offline measurement tool that computes PCR4 reference values from a UKI
+  (Unified Kernel Image) for Alibaba Cloud ECS Attestation.
+contents:
+  - src: ../dist/uki-pcr-measurer
+    dst: /usr/bin/uki-pcr-measurer
+    file_info:
+      mode: 0755
+  - src: ./measure-image-pcr.sh
+    dst: /usr/bin/measure-image-pcr.sh
+    file_info:
+      mode: 0755
+  - src: ./README.md
+    dst: /usr/share/doc/uki-pcr-measurer/README.md
+  - src: ./README_zh.md
+    dst: /usr/share/doc/uki-pcr-measurer/README_zh.md
+  - src: ../../LICENSE
+    dst: /usr/share/doc/uki-pcr-measurer/LICENSE
